@@ -2,3 +2,10 @@
 .venv/
 __pycache__/
 *.py[cod]
+# Build artifacts (build_appimage.sh)
+.venv-build/
+build/
+dist/
+PyFolio.AppDir/
+*.AppImage
+*.spec

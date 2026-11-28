@@ -1,5 +1,6 @@
 import os
 import shutil
+import sys
 from pathlib import Path
 
 from platformdirs import user_data_dir
@@ -9,6 +10,10 @@ from platformdirs import user_data_dir
 APP_DIR = Path(os.environ.get("PYFOLIO_DATA_DIR") or user_data_dir("PyFolio", appauthor=False))
 CACHE_DIR = APP_DIR / "covers"
 DATA_FILE = APP_DIR / "data.json"
+
+# Bundled resources: next to the project in a normal run, inside the PyInstaller bundle when frozen.
+_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+LOGO = _ROOT / "assets" / "logo.svg"
 
 # Old location (inside the code): migrated automatically on first launch.
 LEGACY_DIR = Path(__file__).resolve().parent / "saved_data"

@@ -4,6 +4,7 @@ from pathlib import Path
 
 os.environ.setdefault("QT_LOGGING_RULES", "qt.qpa.wayland.textinput=false")
 
+from PySide6.QtGui import QIcon  # noqa: E402
 from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
 from . import config  # noqa: E402
@@ -17,6 +18,8 @@ def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
     app.setApplicationName("PyFolio")
+    app.setDesktopFileName("pyfolio")  # matches pyfolio.desktop (Wayland taskbar icon)
+    app.setWindowIcon(QIcon(str(config.LOGO)))
 
     config.ensure_dirs()
     storage = Storage()
