@@ -6,7 +6,7 @@ class TocDock(QDockWidget):
     pageRequested = Signal(int)
 
     def __init__(self, parent=None):
-        super().__init__("Sommaire", parent)
+        super().__init__("Contents", parent)
         self.setObjectName("tocdock")
         self.setFeatures(QDockWidget.DockWidgetClosable)
         self.setAllowedAreas(Qt.LeftDockWidgetArea)
@@ -19,7 +19,7 @@ class TocDock(QDockWidget):
     def load(self, entries):
         self.tree.clear()
         if not entries:
-            it = QTreeWidgetItem(["Aucun sommaire dans ce PDF"])
+            it = QTreeWidgetItem(["No table of contents in this PDF"])
             it.setFlags(Qt.NoItemFlags)
             self.tree.addTopLevelItem(it)
             return

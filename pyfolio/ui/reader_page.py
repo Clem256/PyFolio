@@ -66,8 +66,8 @@ class ReaderPage(QWidget):
             b.clicked.connect(lambda: slot())
             return b
 
-        self.btn_prev = nav_button("‹", "Page précédente", self.prev_page)
-        self.btn_next = nav_button("›", "Page suivante", self.next_page)
+        self.btn_prev = nav_button("‹", "Previous page", self.prev_page)
+        self.btn_next = nav_button("›", "Next page", self.next_page)
 
         self.slider = QSlider(Qt.Horizontal)
         self.slider.setFocusPolicy(Qt.NoFocus)
@@ -80,9 +80,9 @@ class ReaderPage(QWidget):
         self.page_label.setMinimumWidth(110)
         self.page_label.setAlignment(Qt.AlignCenter)
 
-        lock = QLabel("🔒 Sans JavaScript")
+        lock = QLabel("🔒 No JavaScript")
         lock.setObjectName("muted")
-        lock.setToolTip("Les pages sont rendues en images : aucun script du PDF n'est exécuté.")
+        lock.setToolTip("Pages are rendered as images: no script from the PDF is ever run.")
 
         bl.addWidget(self.btn_prev)
         bl.addWidget(self.slider, 1)

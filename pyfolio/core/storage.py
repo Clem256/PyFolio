@@ -36,11 +36,11 @@ class Storage:
         try:
             loaded = json.loads(self.path.read_text(encoding="utf-8"))
             if not isinstance(loaded, dict):
-                raise ValueError("racine JSON inattendue")
+                raise ValueError("unexpected JSON root")
             st = loaded.get("settings", {})
             books = loaded.get("books", {})
             if not isinstance(st, dict) or not isinstance(books, dict):
-                raise ValueError("structure JSON inattendue")
+                raise ValueError("unexpected JSON structure")
         except (ValueError, OSError):  # JSONDecodeError and UnicodeDecodeError inherit from ValueError
             self._quarantine()
             return

@@ -72,17 +72,17 @@ class MainWindow(QMainWindow):
 
     def _build_actions(self):
         s, r = self.settings, self.reader
-        self.a_back = self._act("←  Bibliothèque", self.back, "Escape", tip="Retour à la bibliothèque")
-        self.a_prev = self._act("Page précédente", r.prev_page)
-        self.a_next = self._act("Page suivante", r.next_page)
-        self.a_first = self._act("Première page", lambda: r.go(0), "Home")
-        self.a_last = self._act("Dernière page", lambda: r.go(10**9), "End")
-        self.a_zin = self._act("+", lambda: r.zoom(1), ["Ctrl++", "Ctrl+="], tip="Zoom avant")
-        self.a_zout = self._act("−", lambda: r.zoom(-1), "Ctrl+-", tip="Zoom arrière")
+        self.a_back = self._act("←  Library", self.back, "Escape", tip="Back to library")
+        self.a_prev = self._act("Previous page", r.prev_page)
+        self.a_next = self._act("Next page", r.next_page)
+        self.a_first = self._act("First page", lambda: r.go(0), "Home")
+        self.a_last = self._act("Last page", lambda: r.go(10**9), "End")
+        self.a_zin = self._act("+", lambda: r.zoom(1), ["Ctrl++", "Ctrl+="], tip="Zoom in")
+        self.a_zout = self._act("−", lambda: r.zoom(-1), "Ctrl+-", tip="Zoom out")
 
-        self.a_fit_page = self._act("Ajuster à la page", lambda on: self._on_fit_toggled("page", on),
+        self.a_fit_page = self._act("Fit to page", lambda on: self._on_fit_toggled("page", on),
                                     "F", True, s["fit_mode"] == "page")
-        self.a_fit_width = self._act("Ajuster à la largeur", lambda on: self._on_fit_toggled("width", on),
+        self.a_fit_width = self._act("Fit to width", lambda on: self._on_fit_toggled("width", on),
                                      "W", True, s["fit_mode"] == "width")
         self.a_double = self._act("Double page", lambda on: s.set("double", on), "D", True, s["double"])
 
@@ -91,16 +91,16 @@ class MainWindow(QMainWindow):
             self.theme_actions[key] = self._act(theme.THEME_LABELS[key],
                                                 lambda on, k=key: self._on_theme_toggled(k, on),
                                                 None, True, s["theme"] == key)
-        self.a_cycle = self._act("Changer de thème", self.cycle_theme, "N")
+        self.a_cycle = self._act("Switch theme", self.cycle_theme, "N")
 
-        self.a_full = self._act("Plein écran", self.toggle_full, "F11")
-        self.a_settings = self._act("Paramètres…", self.open_settings, "Ctrl+,")
-        self.a_clean = self._act("Exporter une version nettoyée…", self.export_clean_current, "Ctrl+E")
+        self.a_full = self._act("Full screen", self.toggle_full, "F11")
+        self.a_settings = self._act("Settings…", self.open_settings, "Ctrl+,")
+        self.a_clean = self._act("Export a cleaned copy…", self.export_clean_current, "Ctrl+E")
 
         self.a_toc = self.toc_dock.toggleViewAction()
-        self.a_toc.setText("☷  Sommaire")
+        self.a_toc.setText("☷  Contents")
         self.a_toc.setShortcut(QKeySequence("T"))
-        self.a_toc.setToolTip("Sommaire  (T)")
+        self.a_toc.setToolTip("Table of contents  (T)")
         self.addAction(self.a_toc)
 
         self.reader_actions = [self.a_back, self.a_prev, self.a_next, self.a_first, self.a_last,
@@ -120,17 +120,17 @@ class MainWindow(QMainWindow):
         menu.addAction(self.a_settings)
 
         opt = QToolButton()
-        opt.setText("⚙  Affichage")
+        opt.setText("⚙  View")
         opt.setPopupMode(QToolButton.InstantPopup)
         opt.setMenu(menu)
 
         self.goto_edit = QLineEdit()
         self.goto_edit.setPlaceholderText("Page…")
-        self.goto_edit.setToolTip("Aller à la page (Entrée)")
+        self.goto_edit.setToolTip("Go to page (Enter)")
         self.goto_edit.setMaximumWidth(90)
         self.goto_edit.returnPressed.connect(self._goto_from_edit)
 
-        tb = QToolBar("Barre")
+        tb = QToolBar("Toolbar")
         tb.setMovable(False)
         tb.setToolButtonStyle(Qt.ToolButtonTextOnly)
         self.addToolBar(tb)
@@ -213,17 +213,17 @@ class MainWindow(QMainWindow):
         try:
             doc = pdf_tools.open_document(path)
         except Exception as e:
-            QMessageBox.warning(self, "Erreur", f"Impossible d'ouvrir le fichier :\n{e}")
+            QMessageBox.warning(self, "Error", f"Could not open the file:\n{e}")
             return
         if doc.needs_pass:
-            pwd, ok = QInputDialog.getText(self, "PDF protégé", "Mot de passe :", QLineEdit.Password)
+            pwd, ok = QInputDialog.getText(self, "Protected PDF", "Password:", QLineEdit.Password)
             if not ok or not doc.authenticate(pwd):
                 doc.close()
-                QMessageBox.warning(self, "Erreur", "Mot de passe incorrect.")
+                QMessageBox.warning(self, "Error", "Incorrect password.")
                 return
         if doc.page_count == 0:
             doc.close()
-            QMessageBox.warning(self, "Erreur", "Ce PDF ne contient aucune page.")
+            QMessageBox.warning(self, "Error", "This PDF has no pages.")
             return
 
         self.path = self.library.register(path)
@@ -282,15 +282,15 @@ class MainWindow(QMainWindow):
     def clear_cache(self):
         pdf_tools.clear_cover_cache()
         self.lib_page.reload_covers()
-        QMessageBox.information(self, "Terminé", "Cache des couvertures vidé.")
+        QMessageBox.information(self, "Done", "Cover cache cleared.")
 
     def prune_missing(self):
         self.library.rescan()
         n = self.library.prune_missing()
         self.lib_page.refresh()
-        QMessageBox.information(self, "Terminé",
-                                f"{n} livre(s) introuvable(s) retiré(s) de la bibliothèque."
-                                if n else "Aucun livre introuvable.")
+        QMessageBox.information(self, "Done",
+                                f"{n} missing book(s) removed from the library."
+                                if n else "No missing books.")
 
     def export_clean_current(self):
         if self.reading:
@@ -298,7 +298,7 @@ class MainWindow(QMainWindow):
 
     def export_clean(self, path):
         default = str(Path(path).with_name(Path(path).stem + "_clean.pdf"))
-        dst, _ = QFileDialog.getSaveFileName(self, "Enregistrer la version nettoyée",
+        dst, _ = QFileDialog.getSaveFileName(self, "Save the cleaned copy",
                                              default, "PDF (*.pdf)")
         if not dst:
             return
@@ -307,19 +307,19 @@ class MainWindow(QMainWindow):
             try:
                 pdf_tools.clean_copy(path, dst, password)
             except NeedsPassword:
-                pwd, ok = QInputDialog.getText(self, "PDF protégé", "Mot de passe :", QLineEdit.Password)
+                pwd, ok = QInputDialog.getText(self, "Protected PDF", "Password:", QLineEdit.Password)
                 if not ok:
                     return
                 if password is not None:
-                    QMessageBox.warning(self, "Erreur", "Mot de passe incorrect.")
+                    QMessageBox.warning(self, "Error", "Incorrect password.")
                 password = pwd
                 continue
             except Exception as e:
-                QMessageBox.warning(self, "Erreur", str(e))
+                QMessageBox.warning(self, "Error", str(e))
                 return
-            QMessageBox.information(self, "Terminé",
-                                    "Version nettoyée enregistrée (JavaScript, fichiers joints "
-                                    "et actions automatiques retirés).")
+            QMessageBox.information(self, "Done",
+                                    "Cleaned copy saved (JavaScript, attachments "
+                                    "and automatic actions removed).")
             return
 
     def dragEnterEvent(self, e):

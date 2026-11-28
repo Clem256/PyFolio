@@ -9,7 +9,7 @@ THEMES = {
                   border="#2f2f38", canvas="#0e0e11", hover="#2a2a33", handle="#3b3b47"),
 }
 THEME_ORDER = ["light", "dark"]
-THEME_LABELS = {"light": "Thème clair", "dark": "Thème nuit"}
+THEME_LABELS = {"light": "Light theme", "dark": "Dark theme"}
 
 
 def make_qss(t: dict, fs: int = 10) -> str:

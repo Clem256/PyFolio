@@ -91,8 +91,8 @@ class BookDelegate(QStyledItemDelegate):
         f2.setPointSizeF(8.5)
         p.setFont(f2)
         p.setPen(QColor(t["sub"]))
-        label = f"p. {page + 1}/{pages} · {int(frac * 100)} %" if frac > 0 else \
-            (f"{pages} pages · nouveau" if pages else "nouveau")
+        label = f"p. {page + 1}/{pages} · {int(frac * 100)}%" if frac > 0 else \
+            (f"{pages} pages · new" if pages else "new")
         p.drawText(QRectF(inner.x(), bar.bottom() + 4, inner.width(), 16),
                    Qt.AlignLeft | Qt.AlignVCenter, label)
         p.restore()
@@ -153,7 +153,7 @@ class LibraryPage(QWidget):
     def _build_header(self):
         head = QHBoxLayout()
         head.setSpacing(10)
-        title = QLabel("Bibliothèque")
+        title = QLabel("Library")
         title.setObjectName("h1")
         self.count_label = QLabel()
         self.count_label.setObjectName("muted")
@@ -162,25 +162,25 @@ class LibraryPage(QWidget):
         head.addStretch(1)
 
         self.search = QLineEdit()
-        self.search.setPlaceholderText("Rechercher…")
+        self.search.setPlaceholderText("Search…")
         self.search.setClearButtonEnabled(True)
         self.search.setMinimumWidth(220)
         self.search.textChanged.connect(lambda _: self.refresh())
 
         self.sort = QComboBox()
-        self.sort.addItems(["Récemment lus", "Titre (A → Z)", "Progression"])
+        self.sort.addItems(["Recently read", "Title (A → Z)", "Progress"])
         self.sort.setCurrentIndex(int(self.settings["sort"]))
         self.sort.currentIndexChanged.connect(self._on_sort)
 
-        b_files = QPushButton("＋  Ajouter des PDF")
+        b_files = QPushButton("＋  Add PDFs")
         b_files.setObjectName("primary")
         b_files.setCursor(Qt.PointingHandCursor)
         b_files.clicked.connect(lambda: self.add_files())
-        b_folder = QPushButton("Ajouter un dossier")
+        b_folder = QPushButton("Add a folder")
         b_folder.setCursor(Qt.PointingHandCursor)
         b_folder.clicked.connect(lambda: self.add_folder())
         b_set = QPushButton("⚙")
-        b_set.setToolTip("Paramètres  (Ctrl+,)")
+        b_set.setToolTip("Settings  (Ctrl+,)")
         b_set.setCursor(Qt.PointingHandCursor)
         b_set.clicked.connect(lambda: self.settingsRequested.emit())
 
@@ -250,10 +250,10 @@ class LibraryPage(QWidget):
             item.setToolTip(path)
             self.lib.addItem(item)
         total = self.library.count()
-        self.count_label.setText(f"{total} livre(s)")
+        self.count_label.setText(f"{total} book(s)")
         self.empty_label.setText(
-            "Aucun résultat." if total
-            else "Votre bibliothèque est vide.\n\nGlissez-déposez des PDF ici\nou utilisez « Ajouter des PDF ».")
+            "No results." if total
+            else "Your library is empty.\n\nDrag and drop PDFs here\nor use “Add PDFs”.")
         self.stack.setCurrentIndex(0 if entries else 1)
 
 
@@ -265,11 +265,11 @@ class LibraryPage(QWidget):
         return added
 
     def add_files(self):
-        files, _ = QFileDialog.getOpenFileNames(self, "Ajouter des PDF", "", "PDF (*.pdf)")
+        files, _ = QFileDialog.getOpenFileNames(self, "Add PDFs", "", "PDF (*.pdf)")
         self.add_paths(files)
 
     def add_folder(self):
-        folder = QFileDialog.getExistingDirectory(self, "Choisir un dossier")
+        folder = QFileDialog.getExistingDirectory(self, "Choose a folder")
         if folder:
             self.add_paths(str(f) for f in sorted(Path(folder).rglob("*")) if f.is_file() and f.suffix.lower() == ".pdf")
 
@@ -279,16 +279,16 @@ class LibraryPage(QWidget):
             return
         path = item.data(Qt.UserRole)
         m = QMenu(self)
-        m.addAction("Ouvrir", lambda: self.openRequested.emit(path))
-        m.addAction("Renommer…", lambda: self._rename(path))
-        m.addAction("Exporter une version nettoyée…", lambda: self.exportRequested.emit(path))
+        m.addAction("Open", lambda: self.openRequested.emit(path))
+        m.addAction("Rename…", lambda: self._rename(path))
+        m.addAction("Export a cleaned copy…", lambda: self.exportRequested.emit(path))
         m.addSeparator()
-        m.addAction("Marquer comme non lu", lambda: self._reset(path))
-        m.addAction("Retirer de la bibliothèque", lambda: self._remove(path))
+        m.addAction("Mark as unread", lambda: self._reset(path))
+        m.addAction("Remove from library", lambda: self._remove(path))
         m.exec(self.lib.mapToGlobal(pos))
 
     def _rename(self, path):
-        new, ok = QInputDialog.getText(self, "Renommer", "Titre :", QLineEdit.Normal,
+        new, ok = QInputDialog.getText(self, "Rename", "Title:", QLineEdit.Normal,
                                        self.library.title(path))
         if ok and new.strip():
             self.library.rename(path, new.strip())

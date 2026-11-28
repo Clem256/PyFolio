@@ -63,7 +63,7 @@ def clean_copy(src: str, dst: str, password: str = None):
     ValueError if the destination is the source file.
     """
     if Path(src).resolve() == Path(dst).resolve():
-        raise ValueError("Choisissez un autre fichier que l'original.")
+        raise ValueError("Choose a different file than the original.")
     with MUPDF_LOCK, pymupdf.open(src) as d:
         if d.needs_pass and not d.authenticate(password or ""):
             raise NeedsPassword(src)

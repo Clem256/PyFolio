@@ -12,7 +12,7 @@ class SettingsDialog(QDialog):
     def __init__(self, settings, parent=None):
         super().__init__(parent)
         self.settings = settings
-        self.setWindowTitle("Paramètres")
+        self.setWindowTitle("Settings")
         self.setMinimumWidth(480)
         self.ctrl = {}
 
@@ -20,40 +20,40 @@ class SettingsDialog(QDialog):
         root.setContentsMargins(26, 22, 26, 20)
         root.setSpacing(10)
 
-        f = self._section(root, "Apparence")
-        self._combo(f, "theme", "Thème", [("Clair", "light"), ("Nuit", "dark")])
-        self._spin(f, "font_size", "Taille du texte", 8, 16, " pt")
-        self._check(f, "shadow", "Ombre autour de la page")
+        f = self._section(root, "Appearance")
+        self._combo(f, "theme", "Theme", [("Light", "light"), ("Dark", "dark")])
+        self._spin(f, "font_size", "Text size", 8, 16, " pt")
+        self._check(f, "shadow", "Page shadow")
 
-        f = self._section(root, "Lecture")
-        self._combo(f, "fit_mode", "Ajustement",
-                    [("À la page", "page"), ("À la largeur", "width"), ("Zoom libre", "zoom")])
+        f = self._section(root, "Reading")
+        self._combo(f, "fit_mode", "Fit",
+                    [("Fit to page", "page"), ("Fit to width", "width"), ("Custom zoom", "zoom")])
         self._check(f, "double", "Double page")
-        self._check(f, "rtl", "Lecture de droite à gauche (manga)")
-        self._spin(f, "zoom_step", "Pas de zoom", 5, 50, " %")
-        self._check(f, "hide_chrome_on_open", "Masquer les barres à l'ouverture d'un livre")
+        self._check(f, "rtl", "Right-to-left reading (manga)")
+        self._spin(f, "zoom_step", "Zoom step", 5, 50, "%")
+        self._check(f, "hide_chrome_on_open", "Hide toolbars when opening a book")
 
         f = self._section(root, "Navigation")
-        self._check(f, "click_nav", "Clic sur les bords de la page pour tourner")
-        self._spin(f, "click_zone", "Largeur des zones de clic", 10, 45, " %")
-        self._check(f, "wheel_turns", "La molette change de page")
+        self._check(f, "click_nav", "Click the page edges to turn pages")
+        self._spin(f, "click_zone", "Click zone width", 10, 45, "%")
+        self._check(f, "wheel_turns", "Mouse wheel turns pages")
         self.ctrl["click_nav"][0].toggled.connect(self.ctrl["click_zone"][0].setEnabled)
 
-        f = self._section(root, "Général")
-        self._check(f, "reopen_last", "Rouvrir le dernier livre au démarrage")
-        b_cache = QPushButton("Vider le cache des couvertures")
+        f = self._section(root, "General")
+        self._check(f, "reopen_last", "Reopen the last book at launch")
+        b_cache = QPushButton("Clear cover cache")
         b_cache.clicked.connect(self.clearCacheRequested.emit)
         f.addRow(b_cache)
-        b_prune = QPushButton("Retirer les livres introuvables")
-        b_prune.setToolTip("Supprime de la bibliothèque les livres dont le fichier n'existe plus.")
+        b_prune = QPushButton("Remove missing books")
+        b_prune.setToolTip("Removes from the library any books whose file no longer exists.")
         b_prune.clicked.connect(self.pruneMissingRequested.emit)
         f.addRow(b_prune)
 
         root.addSpacing(8)
         row = QHBoxLayout()
-        b_reset = QPushButton("Réinitialiser")
+        b_reset = QPushButton("Reset")
         b_reset.clicked.connect(self._reset)
-        b_close = QPushButton("Fermer")
+        b_close = QPushButton("Close")
         b_close.setObjectName("primary")
         b_close.setDefault(True)
         b_close.clicked.connect(self.accept)
@@ -112,8 +112,8 @@ class SettingsDialog(QDialog):
         self.ctrl["click_zone"][0].setEnabled(bool(s["click_nav"]))
 
     def _reset(self):
-        if QMessageBox.question(self, "Réinitialiser",
-                                "Remettre tous les paramètres par défaut ?") != QMessageBox.Yes:
+        if QMessageBox.question(self, "Reset",
+                                "Restore all settings to their defaults?") != QMessageBox.Yes:
             return
         self.settings.reset(list(self.ctrl))
         self._load()

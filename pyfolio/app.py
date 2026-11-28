@@ -28,9 +28,9 @@ def main():
 
     if storage.recovered_from:
         QMessageBox.warning(
-            win, "Données illisibles",
-            "Le fichier de bibliothèque était illisible. Il a été conservé ici :\n"
-            f"{storage.recovered_from}\n\nPyFolio repart d'une bibliothèque vide.")
+            win, "Unreadable data",
+            "The library file was unreadable. It has been kept here:\n"
+            f"{storage.recovered_from}\n\nPyFolio is starting with an empty library.")
 
     if len(sys.argv) > 1 and Path(sys.argv[1]).is_file():
         win.open_book(sys.argv[1])
