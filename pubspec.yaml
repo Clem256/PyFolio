@@ -1,0 +1,26 @@
+name: pyfolio
+description: Lecteur de PDF et gestionnaire de bibliothèque - version mobile de PyFolio.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  pdfrx: ^2.4.0          # rendu PDFium (pages -> textures), pas de moteur JavaScript
+  pdf: ^3.11.1           # écriture du PDF nettoyé
+  file_picker: ^8.1.2    # Storage Access Framework (Android) / Fichiers (iOS)
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  crypto: ^3.0.5
+  google_mlkit_translation: ^1.0.0   # traduction sur l'appareil (ML Kit) ; si la résolution échoue, essayer ^0.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
